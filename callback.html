@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login – ViceClips</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#140b2e;color:#f3eaff;line-height:1.6}
+main{max-width:640px;margin:0 auto;padding:64px 20px}
+code{display:block;word-break:break-all;background:#24164a;padding:12px;border-radius:6px}
+</style></head>
+<body><main>
+<h1>ViceClips Uploader</h1>
+<p id="msg">Login complete. Copy this code back into the uploader:</p>
+<code id="code"></code>
+<script>
+const q=new URLSearchParams(location.search);
+const c=q.get("code"), e=q.get("error_description")||q.get("error");
+document.getElementById("code").textContent=c||("Error: "+(e||"no code"));
+</script>
+</main></body></html>
